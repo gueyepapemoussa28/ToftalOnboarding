@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toftal — Guide Complet Consultant Odoo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Fraunces:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --t-black:#0D0D0D;
+  --t-white:#FFFFFF;
+  --t-red:#E8003D;
+  --t-pink:#FF1F6B;
+  --t-gray:#1A1A1A;
+  --t-gray2:#2A2A2A;
+  --t-muted:#888888;
+  --t-light:#CCCCCC;
+  --t-border:#222222;
+}
+
+body{
+  background:var(--t-black);
+  color:var(--t-white);
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+}
+
+.wrap{max-width:860px;margin:0 auto;padding:0 0 6rem;}
+
+/* ── NAV ── */
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(13,13,13,0.95);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid #1e1e1e;
+  padding:.85rem 2.5rem;
+  display:flex;align-items:center;gap:0;
+}
+
+.nav-logo{
+  font-family:'Syne',sans-serif;
+  font-size:15px;font-weight:800;
+  color:var(--t-white);
+  margin-right:2rem;
+  display:flex;align-items:center;gap:2px;
+}
+
+.nav-logo span{color:var(--t-red);}
+
+.nav-links{
+  display:flex;gap:4px;flex-wrap:wrap;
+}
+
+.nav-link{
+  font-size:11px;font-weight:500;
+  letter-spacing:.05em;
+  padding:5px 12px;
+  border-radius:20px;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--t-muted);
+  cursor:pointer;
+  transition:all .2s;
+  text-decoration:none;
+}
+
+.nav-link:hover,.nav-link.active{
+  background:#1A1A1A;
+  border-color:#333;
+  color:var(--t-white);
+}
+
+.nav-link.active{border-color:var(--t-red);color:var(--t-red);}
+
+/* ── SECTION WRAPPER ── */
+.page-section{display:none;}
+.page-section.visible{display:block;}
+
+/* ── HERO COMMUN ── */
+.hero{
+  padding:3.5rem 2.5rem 2.5rem;
+  border-bottom:1px solid var(--t-border);
+  position:relative;overflow:hidden;
+}
+
+.hero::before{
+  content:'';position:absolute;
+  top:-80px;right:-80px;
+  width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,0,61,0.13) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+.logo-tag{
+  font-family:'Syne',sans-serif;
+  font-size:11px;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:var(--t-red);
+  margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:8px;
+}
+
+.logo-tag::before{content:'';display:block;width:16px;height:2px;background:var(--t-red);}
+
+.hero-title{
+  font-family:'Syne',sans-serif;
+  font-size:40px;font-weight:800;line-height:1.1;
+  margin-bottom:1rem;color:var(--t-white);
+}
+
+.hero-title span{color:var(--t-red);}
+.hero-title em{font-style:italic;font-family:'Fraunces',serif;font-weight:400;color:var(--t-red);}
+
+.hero-sub{
+  font-size:15px;color:var(--t-muted);
+  line-height:1.7;max-width:520px;
+  margin-bottom:1.5rem;
+}
+
+/* ── CONTENT AREA ── */
+.content{padding:2.5rem;}
+
+.section-block{margin-bottom:3rem;}
+
+.section-label{
+  font-size:10px;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:var(--t-red);margin-bottom:.5rem;
+  display:flex;align-items:center;gap:8px;
+}
+
+.section-label::before{content:'';display:block;width:12px;height:1px;background:var(--t-red);}
+
+.section-title{
+  font-family:'Syne',sans-serif;
+  font-size:22px;font-weight:700;
+  margin-bottom:1.25rem;color:var(--t-white);
+}
+
+.callout{
+  font-size:14px;color:var(--t-light);
+  line-height:1.75;
+  padding:1.1rem 1.25rem;
+  border-left:2px solid var(--t-red);
+  background:#111;
+  border-radius:0 8px 8px 0;
+  margin-bottom:1.25rem;
+}
+
+.callout strong{color:var(--t-white);font-weight:500;}
+
+.prose{
+  font-size:14px;color:var(--t-muted);
+  line-height:1.8;margin-bottom:1.25rem;
+}
+
+.prose strong{color:var(--t-light);font-weight:500;}
+
+/* ── ROLE CARDS ── */
+.role-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;margin-bottom:1.5rem;
+}
+
+.role-card{
+  background:var(--t-gray);
+  border:1px solid #2A2A2A;
+  border-radius:12px;
+  padding:1.1rem 1.25rem;
+  transition:border-color .2s;
+}
+
+.role-card:hover{border-color:#444;}
+
+.role-badge{
+  display:inline-block;
+  font-size:10px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:3px 10px;border-radius:20px;
+  margin-bottom:.75rem;
+}
+
+.badge-red{background:rgba(232,0,61,0.12);color:var(--t-red);}
+.badge-amber{background:rgba(245,166,35,0.12);color:#F5A623;}
+.badge-teal{background:rgba(29,158,117,0.12);color:#1D9E75;}
+.badge-blue{background:rgba(56,142,221,0.12);color:#388EDD;}
+
+.role-name{
+  font-family:'Syne',sans-serif;
+  font-size:14px;font-weight:700;
+  color:var(--t-white);margin-bottom:6px;
+}
+
+.role-desc{font-size:12px;color:var(--t-muted);line-height:1.55;}
+
+/* ── BA SECTION SPECIFICS ── */
+.ba-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;margin-bottom:1.5rem;
+}
+
+.ba-card{
+  background:#111;
+  border:1px solid #2A2A2A;
+  border-radius:10px;
+  padding:1rem 1.1rem;
+}
+
+.ba-card-title{
+  font-family:'Syne',sans-serif;
+  font-size:13px;font-weight:700;
+  color:var(--t-white);margin-bottom:.5rem;
+  display:flex;align-items:center;gap:8px;
+}
+
+.ba-num{
+  font-size:10px;font-weight:700;
+  color:var(--t-red);
+  background:rgba(232,0,61,0.1);
+  width:20px;height:20px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+
+.ba-items{list-style:none;}
+
+.ba-items li{
+  font-size:12px;color:#888;
+  line-height:1.6;
+  display:flex;gap:6px;align-items:flex-start;
+  padding:2px 0;
+}
+
+.ba-items li::before{content:'→';color:#444;flex-shrink:0;font-size:10px;margin-top:2px;}
+
+/* ── LIVRABLES ── */
+.livrable-list{
+  display:flex;flex-direction:column;gap:8px;
+  margin-bottom:1.5rem;
+}
+
+.livrable{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:.85rem 1.1rem;
+  background:var(--t-gray);
+  border:1px solid #2A2A2A;
+  border-radius:10px;
+  transition:border-color .2s;
+}
+
+.livrable:hover{border-color:#444;}
+
+.livrable-icon{
+  font-family:'Syne',sans-serif;
+  font-size:10px;font-weight:700;
+  color:var(--t-red);
+  background:rgba(232,0,61,0.1);
+  padding:4px 8px;border-radius:6px;
+  flex-shrink:0;white-space:nowrap;
+  margin-top:1px;
+}
+
+.livrable-info{}
+
+.livrable-name{
+  font-family:'Syne',sans-serif;
+  font-size:13px;font-weight:700;
+  color:var(--t-white);margin-bottom:3px;
+}
+
+.livrable-desc{font-size:12px;color:var(--t-muted);line-height:1.5;}
+
+/* ── RATIO BAR ── */
+.ratio-wrap{margin:1.5rem 0;}
+
+.ratio-bar{
+  display:flex;align-items:stretch;
+  border-radius:8px;overflow:hidden;
+  height:44px;border:1px solid #2A2A2A;
+}
+
+.ratio-seg{
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;
+  font-size:12px;font-weight:700;
+}
+
+.ratio-legend{
+  display:flex;gap:1.5rem;margin-top:10px;
+  font-size:12px;color:var(--t-muted);flex-wrap:wrap;
+}
+
+.ratio-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px;}
+
+/* ── PRINCIPLES ── */
+.principles{display:flex;flex-direction:column;gap:8px;margin-bottom:1.5rem;}
+
+.principle{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:.8rem 1rem;
+  border-radius:8px;border:1px solid #2A2A2A;
+  background:var(--t-gray);
+  font-size:13px;line-height:1.55;color:var(--t-light);
+  transition:border-color .2s;
+}
+
+.principle:hover{border-color:#444;}
+
+.principle-check{
+  width:18px;height:18px;border-radius:50%;
+  background:rgba(232,0,61,0.12);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:1px;
+}
+
+/* ── QUOTIDIEN LIST ── */
+.daily-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;margin-bottom:1.5rem;
+}
+
+.daily-item{
+  background:#111;
+  border:1px solid #1e1e1e;
+  border-radius:8px;padding:.65rem .9rem;
+  font-size:12px;color:#999;
+  display:flex;align-items:center;gap:8px;
+  line-height:1.4;
+}
+
+.daily-dot{width:5px;height:5px;border-radius:50%;background:var(--t-red);flex-shrink:0;}
+
+/* ── PROGRESS ITEMS ── */
+.progress-items{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;margin-bottom:1.5rem;
+}
+
+.progress-item{
+  background:#111;border-radius:8px;
+  padding:.75rem 1rem;
+  font-size:13px;line-height:1.5;color:var(--t-muted);
+  display:flex;gap:8px;align-items:flex-start;
+}
+
+.step-num{
+  font-size:10px;font-weight:700;color:var(--t-red);
+  background:rgba(232,0,61,0.1);border-radius:6px;
+  padding:2px 7px;flex-shrink:0;margin-top:1px;
+}
+
+/* ── SECTION DIVIDER ── */
+.s-divider{
+  border:none;border-top:1px solid #1e1e1e;
+  margin:2.5rem 0;
+}
+
+/* ── FRAMEWORK TABS ── */
+.level-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2rem;}
+
+.level-tab{
+  font-family:'Syne',sans-serif;
+  font-size:11px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:7px 16px;border-radius:20px;
+  border:1px solid #333;background:transparent;
+  color:var(--t-muted);cursor:pointer;transition:all .2s;
+}
+
+.level-tab.active{background:var(--t-red);border-color:var(--t-red);color:var(--t-white);}
+.level-tab:hover:not(.active){border-color:#555;color:var(--t-light);}
+
+/* ── PILLARS ── */
+.pillars{display:flex;flex-direction:column;gap:12px;margin-bottom:2.5rem;}
+
+.pillar{
+  background:var(--t-gray);border:1px solid #2A2A2A;
+  border-radius:12px;overflow:hidden;transition:border-color .2s;
+}
+
+.pillar:hover{border-color:#444;}
+.pillar.open{border-color:var(--t-red);}
+
+.pillar-header{
+  display:flex;align-items:center;gap:14px;
+  padding:1.1rem 1.25rem;cursor:pointer;user-select:none;
+}
+
+.pillar-num{
+  font-family:'Syne',sans-serif;
+  font-size:11px;font-weight:700;color:var(--t-red);min-width:24px;
+}
+
+.pillar-info{flex:1;}
+
+.pillar-label{
+  font-size:10px;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--t-muted);margin-bottom:3px;
+}
+
+.pillar-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--t-white);}
+
+.pillar-arrow{
+  width:24px;height:24px;border-radius:50%;
+  border:1px solid #444;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .25s;flex-shrink:0;
+}
+
+.pillar.open .pillar-arrow{background:var(--t-red);border-color:var(--t-red);transform:rotate(90deg);}
+.pillar-arrow svg{width:10px;height:10px;}
+
+.pillar-body{display:none;padding:0 1.25rem 1.25rem;}
+.pillar.open .pillar-body{display:block;}
+
+.compare-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:10px;margin-bottom:1rem;
+}
+
+.compare-box{padding:.9rem 1rem;border-radius:8px;font-size:13px;line-height:1.55;}
+.compare-box.bad{background:#1A0A0E;border:1px solid #3A1520;color:#CC7777;}
+.compare-box.good{background:#0A1A0E;border:1px solid #15401E;color:#77CC99;}
+
+.compare-label{
+  font-size:10px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;margin-bottom:6px;
+}
+
+.compare-box.bad .compare-label{color:var(--t-red);}
+.compare-box.good .compare-label{color:#2ECC71;}
+
+.pillar-insight{font-size:13px;color:var(--t-muted);line-height:1.7;margin-bottom:.75rem;}
+.ask-note{font-size:11px;color:#555;font-style:italic;}
+
+/* ── LEVELS ── */
+.progression{
+  margin-bottom:2rem;padding:1.75rem;
+  background:var(--t-gray);border-radius:12px;border:1px solid #2A2A2A;
+}
+
+.progression-title{
+  font-family:'Syne',sans-serif;font-size:13px;font-weight:700;
+  color:var(--t-white);margin-bottom:1.25rem;
+  display:flex;align-items:center;gap:8px;
+}
+
+.progression-title::before{content:'';display:block;width:10px;height:2px;background:var(--t-red);}
+
+.levels-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+
+.level-card{padding:.9rem 1rem;border-radius:8px;border:1px solid #333;background:#111;}
+
+.level-name{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;margin-bottom:.6rem;}
+.level-card:nth-child(1) .level-name{color:var(--t-muted);}
+.level-card:nth-child(2) .level-name{color:#F5A623;}
+.level-card:nth-child(3) .level-name{color:var(--t-red);}
+
+.level-traits{list-style:none;}
+.level-traits li{font-size:12px;color:#888;line-height:1.6;display:flex;gap:6px;align-items:flex-start;}
+.level-traits li::before{content:'·';color:#555;flex-shrink:0;}
+
+/* ── CLOSING ── */
+.closing{
+  padding:2.5rem;
+  background:linear-gradient(135deg,#1A0005 0%,#0D0D0D 100%);
+  border:1px solid #3A1520;border-radius:12px;text-align:center;
+  margin-bottom:2rem;
+}
+
+.closing-title{
+  font-family:'Syne',sans-serif;font-size:26px;font-weight:800;
+  color:var(--t-white);margin-bottom:.75rem;line-height:1.25;
+}
+
+.closing-title span{color:var(--t-red);}
+.closing-sub{font-size:14px;color:var(--t-muted);line-height:1.7;max-width:480px;margin:0 auto;}
+
+.footer{text-align:center;font-size:11px;color:#333;letter-spacing:.05em;margin-top:2rem;}
+
+/* ── CHAPTER TITLE ── */
+.chapter{
+  padding:2rem 2.5rem 1.5rem;
+  border-bottom:1px solid var(--t-border);
+  margin-bottom:0;
+}
+
+.chapter-eyebrow{
+  font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--t-red);margin-bottom:.5rem;
+  display:flex;align-items:center;gap:8px;
+}
+
+.chapter-eyebrow::before{content:'';display:block;width:12px;height:1px;background:var(--t-red);}
+
+.chapter-title{
+  font-family:'Syne',sans-serif;font-size:28px;font-weight:800;
+  color:var(--t-white);margin-bottom:.5rem;
+}
+
+.chapter-title em{font-style:italic;font-family:'Fraunces',serif;font-weight:400;color:var(--t-red);}
+
+.chapter-sub{font-size:14px;color:var(--t-muted);line-height:1.65;max-width:520px;}
+
+/* ── FRAMEWORK INTRO ── */
+.framework-intro{
+  font-size:13px;color:var(--t-muted);line-height:1.7;
+  margin-bottom:2rem;padding:1rem 1.25rem;
+  border-left:2px solid var(--t-red);background:#111;border-radius:0 6px 6px 0;
+}
+
+.framework-intro strong{color:var(--t-white);font-weight:500;}
+
+@media(max-width:600px){
+  .role-grid,.compare-grid,.ba-grid,.daily-grid,.progress-items,.levels-row{grid-template-columns:1fr;}
+  .hero-title{font-size:28px;}
+  .content{padding:1.5rem;}
+  .nav{padding:.75rem 1.25rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">toftal<span>.</span></div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showSection('s1',this)">Notre métier</button>
+    <button class="nav-link" onclick="showSection('s2',this)">Business Analyst</button>
+    <button class="nav-link" onclick="showSection('s3',this)">Framework mental</button>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════
+     SECTION 1 — NOTRE MÉTIER
+════════════════════════════════════════ -->
+<div class="page-section visible" id="s1">
+
+  <div class="hero">
+    <div class="logo-tag">Toftal Technologies — Onboarding</div>
+    <h1 class="hero-title">Notre métier,<br>c'est <em>la clarté.</em></h1>
+    <p class="hero-sub">Bienvenue. Ce guide t'explique ce que nous faisons vraiment — bien au-delà de l'idée reçue qu'on "configure un logiciel".</p>
+  </div>
+
+  <div class="content">
+
+    <div class="section-block">
+      <div class="section-label">01 — Ce que nous faisons</div>
+      <h2 class="section-title">Nous aidons les entreprises à mieux fonctionner</h2>
+      <div class="callout">
+        Chez Toftal Technologies, nous n'installons pas un logiciel. <strong>Odoo est l'outil. Notre vraie mission est de comprendre comment une entreprise travaille, identifier ses blocages, structurer ses processus, et mettre en place un système qui facilite sa croissance.</strong>
+      </div>
+      <p class="prose">Nous sommes des <strong>consultants métier avant d'être des techniciens</strong>. La différence est fondamentale : un technicien répond à ce qu'on lui demande. Un consultant questionne, analyse, conseille — puis agit.</p>
+    </div>
+
+    <hr class="s-divider">
+
+    <div class="section-block">
+      <div class="section-label">02 — Les 4 casquettes</div>
+      <h2 class="section-title">Le rôle réel d'un consultant Odoo</h2>
+      <div class="role-grid">
+        <div class="role-card">
+          <div class="role-badge badge-blue">Analyste</div>
+          <div class="role-name">Comprendre les besoins réels</div>
+          <div class="role-desc">Pas les besoins déclarés — les besoins réels, ceux que le client n'arrive pas toujours à formuler clairement.</div>
+        </div>
+        <div class="role-card">
+          <div class="role-badge badge-amber">Conseiller</div>
+          <div class="role-name">Proposer la meilleure organisation</div>
+          <div class="role-desc">Orienter le client vers les meilleures pratiques, même si cela remet en question ses habitudes.</div>
+        </div>
+        <div class="role-card">
+          <div class="role-badge badge-teal">Intégrateur</div>
+          <div class="role-name">Traduire dans Odoo</div>
+          <div class="role-desc">Faire le pont entre les processus métier et les fonctionnalités du logiciel avec précision.</div>
+        </div>
+        <div class="role-card">
+          <div class="role-badge badge-red">Accompagnateur</div>
+          <div class="role-name">Aider à l'adoption</div>
+          <div class="role-desc">Un système rejeté par ses utilisateurs est un projet raté, peu importe sa qualité technique.</div>
+        </div>
+      </div>
+      <p class="prose" style="font-style:italic;color:#666;">On ne configure pas pour configurer. On configure pour <strong>résoudre un problème concret.</strong></p>
+    </div>
+
+    <hr class="s-divider">
+
+    <div class="section-block">
+      <div class="section-label">03 — La réalité du terrain</div>
+      <h2 class="section-title">Notre quotidien</h2>
+      <div class="daily-grid">
+        <div class="daily-item"><span class="daily-dot"></span>Écouter et poser les bonnes questions</div>
+        <div class="daily-item"><span class="daily-dot"></span>Analyser les processus (vente, finance, stock, RH…)</div>
+        <div class="daily-item"><span class="daily-dot"></span>Détecter les inefficacités cachées</div>
+        <div class="daily-item"><span class="daily-dot"></span>Proposer des améliorations concrètes</div>
+        <div class="daily-item"><span class="daily-dot"></span>Configurer selon une logique métier</div>
+        <div class="daily-item"><span class="daily-dot"></span>Tester et valider avec le client</div>
+        <div class="daily-item"><span class="daily-dot"></span>Former les utilisateurs finaux</div>
+        <div class="daily-item"><span class="daily-dot"></span>Accompagner le changement</div>
+      </div>
+      <div class="ratio-wrap">
+        <div class="ratio-bar">
+          <div class="ratio-seg" style="width:80%;background:#1A0008;color:var(--t-red);">80% réflexion & analyse</div>
+          <div class="ratio-seg" style="width:20%;background:#3A0010;color:#FF6B8A;">20% config</div>
+        </div>
+        <div class="ratio-legend">
+          <span><span class="ratio-dot" style="background:var(--t-red);"></span>Comprendre, analyser, conseiller</span>
+          <span><span class="ratio-dot" style="background:#FF6B8A;"></span>Configuration Odoo</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="s-divider">
+
+    <div class="section-block">
+      <div class="section-label">04 — Philosophie</div>
+      <h2 class="section-title">La philosophie Toftal</h2>
+      <div class="principles">
+        <div class="principle">
+          <div class="principle-check"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="var(--t-red)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span><strong style="color:var(--t-white)">Comprendre avant d'agir</strong> — On ne touche pas à Odoo avant d'avoir compris le processus.</span>
+        </div>
+        <div class="principle">
+          <div class="principle-check"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="var(--t-red)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span><strong style="color:var(--t-white)">Simplifier plutôt que complexifier</strong> — La bonne solution est souvent la plus simple.</span>
+        </div>
+        <div class="principle">
+          <div class="principle-check"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="var(--t-red)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span><strong style="color:var(--t-white)">Adapter le système au business</strong> — Pas l'inverse (dans la limite du standard).</span>
+        </div>
+        <div class="principle">
+          <div class="principle-check"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="var(--t-red)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span><strong style="color:var(--t-white)">Standard Odoo avant développement spécifique</strong> — Le standard est maintenu, documenté, mis à jour.</span>
+        </div>
+        <div class="principle">
+          <div class="principle-check"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="var(--t-red)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span><strong style="color:var(--t-white)">Toujours penser à l'utilisateur final</strong> — Un système rejeté est un projet échoué.</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="s-divider">
+
+    <div class="section-block">
+      <div class="section-label">05 — Pour commencer</div>
+      <h2 class="section-title">Ce qu'on attend d'un consultant débutant</h2>
+      <div class="callout">Tu n'as pas besoin de tout savoir maintenant. <strong>Le consulting s'apprend par l'observation et la pratique.</strong></div>
+      <div class="progress-items">
+        <div class="progress-item"><span class="step-num">1</span>Être curieux et poser beaucoup de questions</div>
+        <div class="progress-item"><span class="step-num">2</span>Comprendre les métiers des clients</div>
+        <div class="progress-item"><span class="step-num">3</span>Documenter ce que tu apprends</div>
+        <div class="progress-item"><span class="step-num">4</span>Accepter de ne pas tout maîtriser immédiatement</div>
+      </div>
+    </div>
+
+    <div class="closing">
+      <div class="closing-title">Nous n'vendons pas Odoo.<br>Nous apportons <span>de la clarté.</span></div>
+      <p class="closing-sub">Odoo est simplement le moyen. Le vrai produit que nous livrons, c'est l'organisation que nous laissons derrière nous.</p>
+    </div>
+
+    <div class="footer">toftal. — Document interne onboarding — Confidentiel</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     SECTION 2 — BUSINESS ANALYST / CONSULTANT FONCTIONNEL
+════════════════════════════════════════ -->
+<div class="page-section" id="s2">
+
+  <div class="chapter">
+    <div class="chapter-eyebrow">Comprendre le rôle</div>
+    <h2 class="chapter-title">Business Analyst &<br><em>Consultant Fonctionnel</em> Odoo</h2>
+    <p class="chapter-sub">Deux titres, une même réalité : tu es la personne qui fait le pont entre le monde du business et le monde du logiciel. Ce n'est pas un rôle technique — c'est un rôle de traduction.</p>
+  </div>
+
+  <div class="content">
+
+    <div class="section-block">
+      <div class="section-label">Définition</div>
+      <h2 class="section-title">C'est quoi exactement un Business Analyst ?</h2>
+      <div class="callout">
+        Un Business Analyst (BA) est quelqu'un qui <strong>comprend comment une organisation fonctionne</strong>, identifie ses problèmes ou opportunités d'amélioration, et propose des solutions — souvent via un système d'information comme Odoo.
+      </div>
+      <p class="prose">Dans le contexte Odoo, le rôle de BA et de consultant fonctionnel se confondent : tu analyses les besoins, tu conçois la solution fonctionnelle, tu la configures et tu accompagnes les utilisateurs. Tu n'es pas développeur — mais tu dois comprendre ce qui est faisable et ce qui ne l'est pas.</p>
+      <p class="prose">La clé : <strong>tu traduis le langage du client (processus, problèmes, objectifs) en langage Odoo (modules, flux, configuration)</strong> — et inversement.</p>
+    </div>
+
+    <hr class="s-divider">
+
+    <div class="section-block">
+      <div class="section-label">Les 5 activités fondamentales</div>
+      <h2 class="section-title">Ce que fait concrètement un BA Odoo</h2>
+      <div class="ba-grid">
+        <div class="ba-card">
+          <div class="ba-card-title"><div class="ba-num">1</div>Analyse des besoins</div>
+          <ul class="ba-items">
+            <li>Organiser et animer des ateliers (workshops)</li>
+            <li>Poser des questions ouvertes et ciblées</li>
+            <li>Distinguer besoins réels vs besoins exprimés</li>
+            <li>Identifier les parties prenantes clés</li>
+          </ul>
+        </div>
+        <div class="ba-card">
+          <div class="ba-card-title"><div class="ba-num">2</div>Modélisation des processus</div>
+          <ul class="ba-items">
+            <li>Cartographier les flux "as-is" (situation actuelle)</li>
+            <li>Proposer les flux "to-be" (situation cible)</li>
+            <li>Identifier les écarts et les risques</li>
+            <li>Valider avec le client avant de configurer</li>
+          </ul>
+        </div>
+        <div class="ba-card">
+          <div class="ba-card-title"><div class="ba-num">3</div>Rédaction des spécifications</div>
+          <ul class="ba-items">
+            <li>Écrire les cas d'usage fonctionnels</li>
+            <li>Rédiger les user stories si nécessaire</li>
+            <li>Documenter les règles de gestion</li>
+            <li>Définir les critères d'acceptation</li>
+          </ul>
+        </div>
+        <div class="ba-card">
+          <div class="ba-card-title"><div class="ba-num">4</div>Configuration & validation</div>
+          <ul class="ba-items">
+            <li>Paramétrer Odoo selon les specs validées</li>
+            <li>Préparer et exécuter les scénarios de test</li>
+            <li>Animer la recette avec le client (UAT)</li>
+            <li>Gérer les retours et corrections</li>
+          </ul>
+        </div>
+        <div class="ba-card">
+          <div class="ba-card-title"><div class="ba-num">5</div>Conduite du changement</div>
+          <ul class="ba-items">
+            <li>Former les utilisateurs finaux</li>
+            <li>Créer des supports de formation adaptés</li>
+            <li>Identifier les résistances et les traiter</li>
+            <li>Assurer le support post-démarrage</li>
+          </ul>
+        </div>
+        <div class="ba-card">
+          <div class="ba-card-title"><div class="ba-num">6</div>Interface technique</div>
+          <ul class="ba-items">
+            <li>Traduire les besoins fonctionnels pour les développeurs</li>
+            <li>Rédiger les specs techniques simples</li>
+            <li>Valider que le développement correspond au besoin</li>
+            <li>Arbitrer entre standard et spécifique</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <hr class="s-divider">
+
+    <div class="section-block">
+      <div class="section-label">Les livrables clés</div>
+      <h2 class="section-title">Ce qu'un BA produit comme documents</h2>
+      <div class="livrable-list">
+        <div class="livrable">
+          <div class="livrable-icon">Cahier des charges</div>
+          <div class="livrable-info">
+            <div class="livrable-name">Expression de besoins / CDC fonctionnel</div>
+            <div class="livrable-desc">Document qui formalise ce que le client veut accomplir, ses contraintes, ses processus cibles. C'est la base de tout le projet.</div>
+          </div>
+        </div>
+        <div class="livrable">
+          <div class="livrable-icon">Cartographie</div>
+          <div class="livrable-info">
+            <div class="livrable-name">Schéma de processus (As-Is / To-Be)</div>
+            <div class="livrable-desc">Représentation visuelle du flux actuel et du flux cible. Permet au client de valider avant qu'on configure quoi que ce soit.</div>
+          </div>
+        </div>
+        <div class="livrable">
+          <div class="livrable-icon">Spéc. fonc.</div>
+          <div class="livrable-info">
+            <div class="livrable-name">Spécifications fonctionnelles détaillées</div>
+            <div class="livrable-desc">Description précise de chaque fonctionnalité à configurer ou développer. Sert de contrat entre toi, le client, et les développeurs.</div>
+          </div>
+        </div>
+        <div class="livrable">
+          <div class="livrable-icon">Cahier recette</div>
+          <div class="livrable-info">
+            <div class="livrable-name">Plan de recette / cahier de tests (UAT)</div>
+            <div class="livrable-desc">Ensemble de scénarios de test à dérouler avec le client pour valider que le système configuré répond bien aux besoins.</div>
+          </div>
+        </div>
+        <div class="livrable">
+          <div class="livrable-icon">Formation</div>
+          <div class="livrable-info">
+            <div class="livrable-name">Supports de formation utilisateurs</div>
+            <div class="livrable-desc">Guides pas-à-pas, tutoriels, fiches mémo adaptés au niveau des utilisateurs finaux — pas à ton niveau de consultant.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="s-divider">
+
+    <div class="section-block">
+      <div class="section-label">La posture</div>
+      <h2 class="section-title">La différence entre un configurateur et un consultant fonctionnel</h2>
+      <div class="compare-grid" style="margin-bottom:1.25rem;">
+        <div class="compare-box bad">
+          <div class="compare-label">Configurateur</div>
+          Reçoit une liste de paramètres à activer. L'exécute. Rend le travail. Attend la prochaine demande.
+        </div>
+        <div class="compare-box good">
+          <div class="compare-label">Consultant fonctionnel</div>
+          Comprend pourquoi. Questionne ce qui n'est pas dit. Propose mieux que ce qui est demandé. Anticipe les problèmes.
+        </div>
+      </div>
+      <p class="prose">Le consultant fonctionnel apporte une <strong>valeur ajoutée intellectuelle</strong>, pas seulement une exécution. Son expertise métier (finance, vente, stock, RH…) est aussi importante que sa connaissance d'Odoo — parfois plus.</p>
+    </div>
+
+    <hr class="s-divider">
+
+    <div class="section-block">
+      <div class="section-label">Les compétences à développer</div>
+      <h2 class="section-title">Ce qu'un bon BA Odoo maîtrise</h2>
+      <div class="ba-grid">
+        <div class="ba-card">
+          <div class="ba-card-title"><div class="ba-num" style="background:rgba(245,166,35,0.15);color:#F5A623;">M</div>Compétences métier</div>
+          <ul class="ba-items">
+            <li>Lire et comprendre des états financiers</li>
+            <li>Connaître les flux d'une chaîne d'approvisionnement</li>
+            <li>Comprendre les cycles de vente B2B/B2C</li>
+            <li>Maîtriser les bases RH (paie, contrats)</li>
+          </ul>
+        </div>
+        <div class="ba-card">
+          <div class="ba-card-title"><div class="ba-num" style="background:rgba(56,142,221,0.15);color:#388EDD;">O</div>Compétences Odoo</div>
+          <ul class="ba-items">
+            <li>Connaître les modules standards et leur logique</li>
+            <li>Comprendre les flux inter-modules</li>
+            <li>Savoir ce qu'Odoo peut/ne peut pas faire nativement</li>
+            <li>Raisonner en "configuration" avant "développement"</li>
+          </ul>
+        </div>
+        <div class="ba-card">
+          <div class="ba-card-title"><div class="ba-num" style="background:rgba(29,158,117,0.15);color:#1D9E75;">C</div>Compétences relationnelles</div>
+          <ul class="ba-items">
+            <li>Animer des ateliers et des réunions</li>
+            <li>Reformuler et synthétiser clairement</li>
+            <li>Gérer les tensions et désaccords</li>
+            <li>Adapter son discours selon l'interlocuteur</li>
+          </ul>
+        </div>
+        <div class="ba-card">
+          <div class="ba-card-title"><div class="ba-num">A</div>Compétences analytiques</div>
+          <ul class="ba-items">
+            <li>Décomposer un problème complexe</li>
+            <li>Identifier les causes racines vs les symptômes</li>
+            <li>Prioriser selon l'impact et l'effort</li>
+            <li>Structurer une pensée et la rendre lisible</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="closing">
+      <div class="closing-title">Tu es le <span>traducteur</span><br>entre deux mondes.</div>
+      <p class="closing-sub">Le monde du client — ses problèmes, ses processus, ses contraintes — et le monde d'Odoo. Ton rôle est de rendre ce pont invisible et naturel.</p>
+    </div>
+
+    <div class="footer">toftal. — Document interne onboarding — Confidentiel</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     SECTION 3 — FRAMEWORK MENTAL
+════════════════════════════════════════ -->
+<div class="page-section" id="s3">
+
+  <div class="chapter">
+    <div class="chapter-eyebrow">Framework mental</div>
+    <h2 class="chapter-title">De junior à <em>excellent</em><br>consultant.</h2>
+    <p class="chapter-sub">Ce n'est pas la maîtrise d'Odoo qui fait la différence. C'est la façon dont tu penses, écoutes, et résous les vrais problèmes.</p>
+  </div>
+
+  <div class="content">
+
+    <div class="level-tabs">
+      <button class="level-tab active" onclick="filterLevel('all',this)">Tout voir</button>
+      <button class="level-tab" onclick="filterLevel('mindset',this)">Mindset</button>
+      <button class="level-tab" onclick="filterLevel('methode',this)">Méthode</button>
+      <button class="level-tab" onclick="filterLevel('client',this)">Client</button>
+      <button class="level-tab" onclick="filterLevel('technique',this)">Technique</button>
+    </div>
+
+    <div class="framework-intro">
+      <strong>Comment lire ce framework :</strong> chaque pilier montre la différence concrète entre quelqu'un qui "fait de l'Odoo" et quelqu'un qui apporte de la valeur. Clique pour explorer.
+    </div>
+
+    <div class="pillars" id="pillars">
+
+      <div class="pillar" data-cat="mindset">
+        <div class="pillar-header" onclick="toggle(this)">
+          <span class="pillar-num">01</span>
+          <div class="pillar-info">
+            <div class="pillar-label">Mindset</div>
+            <div class="pillar-name">Penser problème, pas fonctionnalité</div>
+          </div>
+          <div class="pillar-arrow"><svg viewBox="0 0 10 10" fill="none"><polyline points="3,2 7,5 3,8" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="pillar-body">
+          <div class="compare-grid">
+            <div class="compare-box bad"><div class="compare-label">Junior</div>"Le client veut activer le module Achat."</div>
+            <div class="compare-box good"><div class="compare-label">Excellent</div>"Quel problème ce client essaie-t-il de résoudre avec ses achats ? Où est-ce que ça bloque aujourd'hui ?"</div>
+          </div>
+          <p class="pillar-insight">Un consultant junior installe ce qu'on lui demande. Un consultant excellent questionne le besoin derrière la demande. La fonctionnalité est une réponse — mais à quelle vraie question ?</p>
+          <p class="ask-note">→ À explorer : quelles questions poser pour découvrir le vrai besoin derrière une demande Odoo ?</p>
+        </div>
+      </div>
+
+      <div class="pillar" data-cat="methode">
+        <div class="pillar-header" onclick="toggle(this)">
+          <span class="pillar-num">02</span>
+          <div class="pillar-info">
+            <div class="pillar-label">Méthode</div>
+            <div class="pillar-name">Structurer avant de configurer</div>
+          </div>
+          <div class="pillar-arrow"><svg viewBox="0 0 10 10" fill="none"><polyline points="3,2 7,5 3,8" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="pillar-body">
+          <div class="compare-grid">
+            <div class="compare-box bad"><div class="compare-label">Junior</div>Ouvre Odoo, commence à cliquer, configure au fur et à mesure.</div>
+            <div class="compare-box good"><div class="compare-label">Excellent</div>Cartographie d'abord le processus sur papier. Valide avec le client. Puis configure.</div>
+          </div>
+          <p class="pillar-insight">La configuration est la dernière étape, pas la première. Un consultant qui ouvre Odoo avant d'avoir compris le processus métier produira une solution à sa logique — pas celle du client.</p>
+          <p class="ask-note">→ À explorer : comment cartographier un processus métier efficacement avant de le transposer dans Odoo ?</p>
+        </div>
+      </div>
+
+      <div class="pillar" data-cat="client">
+        <div class="pillar-header" onclick="toggle(this)">
+          <span class="pillar-num">03</span>
+          <div class="pillar-info">
+            <div class="pillar-label">Client</div>
+            <div class="pillar-name">Écouter pour comprendre, pas pour répondre</div>
+          </div>
+          <div class="pillar-arrow"><svg viewBox="0 0 10 10" fill="none"><polyline points="3,2 7,5 3,8" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="pillar-body">
+          <div class="compare-grid">
+            <div class="compare-box bad"><div class="compare-label">Junior</div>Écoute la demande et cherche déjà la solution dans sa tête pendant que le client parle.</div>
+            <div class="compare-box good"><div class="compare-label">Excellent</div>Écoute jusqu'au bout. Reformule. Pose une question de plus. Puis réfléchit.</div>
+          </div>
+          <p class="pillar-insight">La reformulation est une compétence sous-estimée. Quand tu répètes ce que tu as compris avec tes propres mots, le client corrige — et cette correction contient souvent l'information la plus importante.</p>
+          <p class="ask-note">→ À explorer : comment s'entraîner à reformuler des demandes clients dans le contexte Odoo ?</p>
+        </div>
+      </div>
+
+      <div class="pillar" data-cat="mindset">
+        <div class="pillar-header" onclick="toggle(this)">
+          <span class="pillar-num">04</span>
+          <div class="pillar-info">
+            <div class="pillar-label">Mindset</div>
+            <div class="pillar-name">Défendre le standard avec conviction</div>
+          </div>
+          <div class="pillar-arrow"><svg viewBox="0 0 10 10" fill="none"><polyline points="3,2 7,5 3,8" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="pillar-body">
+          <div class="compare-grid">
+            <div class="compare-box bad"><div class="compare-label">Junior</div>"Le client veut une personnalisation, on va développer."</div>
+            <div class="compare-box good"><div class="compare-label">Excellent</div>"Voici ce que le standard permet — voici pourquoi c'est souvent meilleur que du spécifique."</div>
+          </div>
+          <p class="pillar-insight">Dire non à une personnalisation inutile est un acte de conseil, pas un refus. Le standard est maintenu, documenté, mis à jour. Un développement spécifique t'appartient à toi — et à toi seul de maintenir.</p>
+          <p class="ask-note">→ À explorer : quels arguments pour convaincre un client de rester sur le standard Odoo ?</p>
+        </div>
+      </div>
+
+      <div class="pillar" data-cat="client">
+        <div class="pillar-header" onclick="toggle(this)">
+          <span class="pillar-num">05</span>
+          <div class="pillar-info">
+            <div class="pillar-label">Client</div>
+            <div class="pillar-name">Gérer les attentes, pas juste les demandes</div>
+          </div>
+          <div class="pillar-arrow"><svg viewBox="0 0 10 10" fill="none"><polyline points="3,2 7,5 3,8" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="pillar-body">
+          <div class="compare-grid">
+            <div class="compare-box bad"><div class="compare-label">Junior</div>Dit "oui" à tout pour satisfaire le client sur le moment.</div>
+            <div class="compare-box good"><div class="compare-label">Excellent</div>Dit "voici ce qu'on peut faire, les implications, et ce que je recommande."</div>
+          </div>
+          <p class="pillar-insight">Un client content à court terme mais déçu à la livraison est pire qu'une conversation difficile mais honnête dès le départ. La confiance se construit avec la transparence.</p>
+          <p class="ask-note">→ À explorer : comment formuler un refus ou un recadrage de manière professionnelle ?</p>
+        </div>
+      </div>
+
+      <div class="pillar" data-cat="methode">
+        <div class="pillar-header" onclick="toggle(this)">
+          <span class="pillar-num">06</span>
+          <div class="pillar-info">
+            <div class="pillar-label">Méthode</div>
+            <div class="pillar-name">Documenter comme si tu partais demain</div>
+          </div>
+          <div class="pillar-arrow"><svg viewBox="0 0 10 10" fill="none"><polyline points="3,2 7,5 3,8" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="pillar-body">
+          <div class="compare-grid">
+            <div class="compare-box bad"><div class="compare-label">Junior</div>Configure, ça marche, passe au suivant. La doc, c'est pour plus tard.</div>
+            <div class="compare-box good"><div class="compare-label">Excellent</div>Documente les choix de configuration et leurs raisons. Si tu pars, le projet continue.</div>
+          </div>
+          <p class="pillar-insight">La documentation n'est pas une corvée. C'est la preuve de ton travail, la protection du client, et ta propre mémoire dans 6 mois. Un consultant qui ne documente pas est irremplaçable pour les mauvaises raisons.</p>
+          <p class="ask-note">→ À explorer : que documenter sur un projet Odoo et comment le structurer simplement ?</p>
+        </div>
+      </div>
+
+      <div class="pillar" data-cat="technique">
+        <div class="pillar-header" onclick="toggle(this)">
+          <span class="pillar-num">07</span>
+          <div class="pillar-info">
+            <div class="pillar-label">Technique</div>
+            <div class="pillar-name">Tester comme un utilisateur, pas comme un développeur</div>
+          </div>
+          <div class="pillar-arrow"><svg viewBox="0 0 10 10" fill="none"><polyline points="3,2 7,5 3,8" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="pillar-body">
+          <div class="compare-grid">
+            <div class="compare-box bad"><div class="compare-label">Junior</div>Teste les cas parfaits. "Ça marche pour moi."</div>
+            <div class="compare-box good"><div class="compare-label">Excellent</div>Teste les cas limites, les erreurs, les flux inversés — comme un utilisateur qui ne sait pas ce qu'il fait.</div>
+          </div>
+          <p class="pillar-insight">En production, les utilisateurs ne suivent jamais le chemin prévu. Ils cliquent dans le mauvais ordre, entrent des données incorrectes. Ton test doit simuler ça — pas le scénario idéal.</p>
+          <p class="ask-note">→ À explorer : quels cas de test critiques à vérifier lors d'une recette Odoo ?</p>
+        </div>
+      </div>
+
+      <div class="pillar" data-cat="mindset">
+        <div class="pillar-header" onclick="toggle(this)">
+          <span class="pillar-num">08</span>
+          <div class="pillar-info">
+            <div class="pillar-label">Mindset</div>
+            <div class="pillar-name">Apprendre de chaque projet, pas juste le terminer</div>
+          </div>
+          <div class="pillar-arrow"><svg viewBox="0 0 10 10" fill="none"><polyline points="3,2 7,5 3,8" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="pillar-body">
+          <div class="compare-grid">
+            <div class="compare-box bad"><div class="compare-label">Junior</div>Projet livré → projet suivant. On oublie et on recommence.</div>
+            <div class="compare-box good"><div class="compare-label">Excellent</div>Après chaque projet : "Qu'est-ce qui a bien marché ? Qu'est-ce que je referais différemment ?"</div>
+          </div>
+          <p class="pillar-insight">La différence entre 5 ans d'expérience et 1 an répété 5 fois, c'est la réflexivité. Les meilleurs consultants tiennent un journal de bord — pas pour l'ego, pour ne jamais faire deux fois la même erreur.</p>
+          <p class="ask-note">→ À explorer : créer un modèle simple de retour d'expérience après un projet Odoo.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="progression">
+      <div class="progression-title">Les 3 niveaux de maturité</div>
+      <div class="levels-row">
+        <div class="level-card">
+          <div class="level-name">Junior</div>
+          <ul class="level-traits">
+            <li>Configure ce qu'on demande</li>
+            <li>A besoin de supervision</li>
+            <li>Pense en fonctionnalités</li>
+            <li>Teste le cas parfait</li>
+          </ul>
+        </div>
+        <div class="level-card">
+          <div class="level-name">Confirmé</div>
+          <ul class="level-traits">
+            <li>Pose les bonnes questions</li>
+            <li>Anticipe les risques</li>
+            <li>Gère une relation client</li>
+            <li>Documente ses choix</li>
+          </ul>
+        </div>
+        <div class="level-card">
+          <div class="level-name">Excellent</div>
+          <ul class="level-traits">
+            <li>Transforme le business</li>
+            <li>Conseille au-delà d'Odoo</li>
+            <li>Forme et embarque</li>
+            <li>Apprend de tout</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="closing">
+      <div class="closing-title">Nous n'installons pas Odoo.<br>Nous apportons <span>de la clarté.</span></div>
+      <p class="closing-sub">Odoo est simplement le moyen. Le vrai produit, c'est l'organisation que nous laissons derrière nous.</p>
+    </div>
+
+    <div class="footer">toftal. — Document interne onboarding — Confidentiel</div>
+  </div>
+</div>
+
+</div><!-- end .wrap -->
+
+<script>
+function showSection(id, btn){
+  document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('visible'));
+  document.getElementById(id).classList.add('visible');
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggle(header){
+  const pillar=header.parentElement;
+  const wasOpen=pillar.classList.contains('open');
+  document.querySelectorAll('.pillar').forEach(p=>p.classList.remove('open'));
+  if(!wasOpen) pillar.classList.add('open');
+}
+
+function filterLevel(cat,btn){
+  document.querySelectorAll('.level-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.pillar').forEach(p=>{
+    p.style.display=(cat==='all'||p.dataset.cat===cat)?'block':'none';
+    if(p.style.display==='none') p.classList.remove('open');
+  });
+}
+</script>
+</body>
+</html>
